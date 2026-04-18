@@ -1,65 +1,144 @@
-# Cinemaverse DevOps Full-Stack Structure
+# 🎬 Cinemaverse
 
-This directory is organized as a production-style full-stack project while preserving the existing Cinemaverse UI files.
+🚀 **Live Website:** https://cinemaverse-six.vercel.app/
 
-## Structure
+Cinemaverse is a modern streaming-style web application where users can explore movies and series, manage their watchlist, and enjoy a clean, responsive UI inspired by platforms like Netflix.
 
-- `frontend/`:
-  - Existing HTML, CSS, and browser JavaScript assets moved from the old `public/` folder.
-  - UI/design logic is unchanged.
-- `backend/`:
-  - Express server and modular API structure.
-  - `legacy-server.js` preserves the original server implementation for reference.
-  - `routes/`, `controllers/`, and `config/` organize backend logic.
+---
 
-## Backend Features
+## ✨ Features
 
-- Express middleware:
-  - `express.json()`
-  - `cors`
-  - `morgan`
-- Static serving from `../frontend`
-- Page routes:
-  - `/`, `/movies`, `/series`, `/watchlist`, `/login`, `/about`, `/contact`, `/gallery`, `/admin`, `/reset-password`, `/password-reset-new`
-- API routes:
-  - `GET /api/movies`
-  - `GET /api/users`
+* 🔐 **User Authentication**
 
-## Smart Reuse of Existing Logic
+  * Signup, Login, Logout (powered by Supabase)
+  * Session persistence across pages
 
-- Existing backend server logic was retained in `backend/legacy-server.js`.
-- Existing auth script data (`frontend/auth.js`) is read by backend config as an `.env` fallback.
-- Existing movie metadata script (`frontend/movie-data.js`) is reused as the source for movie catalog parsing.
+* 🎥 **Dynamic Content**
 
-## Local Development
+  * Movies & Series fetched from database
+  * Categorized sections (Top, Latest, Comedy, Horror, etc.)
+  * Admin panel to add/remove content
 
-1. Install backend dependencies:
+* 🔍 **Real-Time Search**
 
-   ```bash
-   cd backend
-   npm install
-   ```
+  * Instant filtering across pages
+  * Debounced search for performance
 
-2. Start in development mode:
+* ❤️ **Watchlist**
 
-   ```bash
-   npm run dev
-   ```
+  * Add/remove movies dynamically
+  * Stored per user
 
-3. Start in production mode:
+* 🎨 **Modern UI/UX**
 
-   ```bash
-   npm start
-   ```
+  * Dark theme (Netflix-style)
+  * Smooth hover effects
+  * Responsive design (desktop + mobile)
 
-Server runs on `PORT` from `.env` (default `3000`).
+---
 
-## Docker
+## 🛠️ Tech Stack
 
-From this `DEVOPS` directory:
+* **Frontend:** HTML, CSS, JavaScript
+* **Backend/Database:** Supabase
+* **Authentication:** Supabase Auth
+* **Deployment:** Vercel
 
-```bash
-docker compose up --build
+---
+
+## 📁 Project Structure
+
+```
+Cinemaverse/
+│── index.html
+│── movies.html
+│── series.html
+│── watchlist.html
+│── login.html
+│── admin.html
+│── style.css
+│── script.js
+│── auth.js
+│── assets/
 ```
 
-This starts the backend service and serves frontend assets through Express.
+---
+
+## ⚙️ Setup Instructions
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/your-username/Cinemaverse.git
+```
+
+2. Open the project:
+
+```bash
+cd Cinemaverse
+```
+
+3. Run locally:
+
+* Open `index.html` in your browser
+  OR use Live Server (VS Code recommended)
+
+---
+
+## 🔑 Environment Setup (Supabase)
+
+* Create a project on Supabase
+
+* Add your:
+
+  * `SUPABASE_URL`
+  * `SUPABASE_ANON_KEY`
+
+* Configure authentication redirect URLs:
+
+```
+/login.html
+/reset-password.html
+```
+
+---
+
+## 📸 Screenshots
+
+* Homepage with dynamic movie sliders
+* Movies & Series categorized layout
+* Watchlist page
+* Admin dashboard
+
+---
+
+## 🚧 Future Improvements
+
+* 👤 User profile with avatar upload
+* ⭐ Movie ratings & reviews
+* ⚡ Performance optimization & caching
+* 🎬 Video streaming integration
+
+---
+
+## 🤝 Contributing
+
+Feel free to fork this repo and improve it!
+Pull requests are welcome.
+
+---
+
+## 📄 License
+
+This project is for educational purposes.
+
+---
+
+## 💡 Inspiration
+
+Inspired by modern OTT platforms like Netflix & Prime Video.
+
+---
+
+🔥 Built with passion by **Akhil**
+
